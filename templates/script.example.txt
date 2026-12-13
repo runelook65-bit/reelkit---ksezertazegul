@@ -1,0 +1,26 @@
+# title: Sanatçı – Şarkı Adı
+# brand: cicero
+# cta: Kaydet. Birine gönder.
+# lang: tr
+# hashtags: #reels #müzik #şarkı
+# highlight: Sanatçı Adı
+# phone_title: Şarkı Adı
+# phone_sub: Sanatçı — Albüm
+# cover_kicker: SANATÇI · ŞARKI ADI
+# intro_offset: 1.3
+Kanca cümlesi (kısa, çarpıcı).
+İkinci cümle, merak uyandır.
+Şarkının adı ve sanatçı. {phone}
+Bir sayı ya da gerçek. {num=7:47|ALBÜM VERSİYONU}
+Gelişme cümlesi.
+Gelişme cümlesi daha.
+[lyric search=30-50 lang=en]
+İngilizce söz satırı = Türkçe çeviri
+İkinci satır = Çeviri !
+[/lyric]
+Sonuç cümlesi.
+---
+İkinci kayıt başlar.
+Ağır vuruş cümlesi. {glitch=start}
+Hızlanma. {glitch=end}
+Kapanış: Kaydet. Birine gönder. {wave}

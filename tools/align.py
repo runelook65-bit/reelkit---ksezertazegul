@@ -24,14 +24,14 @@ def tokens(lst):
             for i,x in enumerate(k):out.append((x,a+i*d,a+(i+1)*d))
         else:out.append((n,a,b))
     return out
-def dp_align(script,tok):
+def dp_align(script,tok,free_ends=False):
     S=[norm(w) for w in script];n,m=len(S),len(tok)
     sim=lambda i,j:difflib.SequenceMatcher(None,S[i],tok[j][0]).ratio()
-    D=np.zeros((n+1,m+1));T=np.zeros((n+1,m+1),int);D[:,0]=-np.arange(n+1)*0.6;D[0,:]=-np.arange(m+1)*0.6
+    D=np.zeros((n+1,m+1));T=np.zeros((n+1,m+1),int);D[:,0]=-np.arange(n+1)*0.6;D[0,:]=0 if free_ends else -np.arange(m+1)*0.6
     for i in range(1,n+1):
         for j in range(1,m+1):
             c=[D[i-1,j-1]+(sim(i-1,j-1)*2-1),D[i-1,j]-0.6,D[i,j-1]-0.6];k=int(np.argmax(c));D[i,j]=c[k];T[i,j]=k
-    i,j=n,m;res=[None]*n
+    i,j=n,(int(np.argmax(D[n,:])) if free_ends else m);res=[None]*n
     while i>0 and j>0:
         k=T[i,j]
         if k==0:res[i-1]=tok[j-1];i-=1;j-=1

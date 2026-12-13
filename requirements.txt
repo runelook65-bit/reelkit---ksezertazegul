@@ -6,3 +6,5 @@ numpy
 pillow
 torch   # sadece upscale için (CPU yeterli)
 # node (global): playwright   |  sistem: ffmpeg
+# opsiyonel: vokal ayırma (ağırlıklar dl.fbaipublicfiles.com'dan iner)
+# demucs

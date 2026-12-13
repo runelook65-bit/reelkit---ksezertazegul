@@ -1,38 +1,46 @@
 # reelkit — müzik/konu reel üretim hattı
 
-Bir proje = bir klasör (`projects/<slug>/`):
-```
-project.json        senaryo, ipuçları (cue), fotoğraf listesi, marka, lirik anı
-assets/song.wav     44.1 kHz wav
-assets/vo_a.mp3 …   sizin seslendirme kayıtlarınız (işlenmeden yerleştirilir)
-assets/photos/      ham görseller  → photos_hd/ (2K, yerel Real-ESRGAN)
-work/               ara dosyalar (cache'li)
-```
-## Komutlar
-```
-python3 reel.py <proje> all                # upscale→analyze→align→plan→mix→render→export→cover
-python3 reel.py <proje> align plan mix     # sadece ses/zamanlama değişince
-python3 reel.py <proje> sheet "[3,8,30]"   # saniyelere göre kontrol kontakt kartı (hızlı)
-python3 reel.py <proje> render export      # sadece görsel değişince
-```
-Çıktı: `<slug>.mp4` (tam) + `<slug>-kucuk.mp4` (~24 MB, indirmesi kolay) + `cover.jpg`.
-Gereksinim: `requirements.txt`; node için `NODE_PATH=$(npm root -g)` (reel.py kendisi ayarlar).
+Sesli, 1080×1920 Instagram Reels üretir: senaryo + sizin seslendirmeniz + şarkı + fotoğraflar → beat'e kilitli kurgu, altyazı, miks, kapak, caption.
 
-## Yeni reel akışı
-1. Konu + senaryo (cümleler `s0…sN`) → Claude `project.json` taslağını yazar (cue'lar `sN`, `sN.end`, `sN.wK` + `dt` ile cümle/kelimeye bağlanır).
-2. Claude cümleleri bölümlere ayırıp metni verir; **siz sesli okuyup** `assets/vo_*.mp3` olarak koyarsınız (parts: `at`/`gap`).
-3. `align` → cümle/kelime zamanları (Whisper yalnızca kabaca; metin gerçek kabul edilir, sınırlar sessizlikten).
-4. `plan` → timeline (cue'lar en yakın beat'e yapışır) → `mix` (şarkı yatağı, sidechain ducking, loudnorm −14 LUFS) → `render`.
-5. `sheet` ile kare kontrolü; ayar → yeniden `plan mix render export`.
+## Kurulum
+```
+./setup.sh                      # ffmpeg, venv, paketler, playwright, Real-ESRGAN ağırlığı
+```
+(Gereksinimler: Python 3.10+, Node 18+, ffmpeg. `requirements.txt` bakınız.)
+
+## Yeni reel — 5 adım
+```
+python3 reel.py init projects/ornek --song sarki.mp3 --photos ~/foto   # klasör + örnek script.txt
+# 1) script.txt'i yaz (şablon: templates/script.example.txt)   2) vo_a.mp3, vo_b.mp3 kaydını assets/ içine koy
+python3 reel.py new  projects/ornek            # script.txt -> project.json (cue'lar, fotoğraf döngüsü, kapak otomatik)
+python3 reel.py projects/ornek fast            # align→plan→mix→check→preview (540×960, ~1,5 dk) → preview.mp4
+python3 reel.py projects/ornek all             # tam kalite: upscale…render, export, caption, cover
+```
+`all` çıktıları: `<slug>.mp4`, `<slug>-kucuk.mp4` (~20 MB), `cover.jpg`, `caption.txt`, `subs.srt`, `work/report.json`.
+Ek: `formats` → 4:5 ve 1:1 sürümler. `sheet "[3,8,30]"` → o saniyelerden kare kartı.
+
+## Komutlar / adımlar
+| adım | ne yapar |
+|---|---|
+| `upscale` | fotoğrafları yerel Real-ESRGAN ile 2K'ya yükseltir (cache'li) |
+| `analyze` | şarkıdan beat/tempo çıkarır |
+| `align` | kaydı senaryoya göre cümle/kelime zamanlarına hizalar |
+| `lyrics` | şarkı sözü anını bulur (`lyric_source` varsa), `project.json`'a yazar — **öneri**, sheet ile doğrulayın |
+| `plan` | cue'ları beat'e yapıştırır → `timeline.json` |
+| `mix` | şarkı yatağı, ducking, loudnorm −14 LUFS |
+| `check` | kalite raporu: beat uyumu, LUFS/peak, kırpılma, klik, sessizlik, kullanılmayan fotoğraf, altyazı uzunluğu/hızı |
+| `render` / `preview` | tam / hızlı önizleme |
+| `export` | mp4 + küçük sürüm | `caption` | caption.txt + srt | `cover` | kapak |
+| `batch p1 p2 -- adımlar` | birden çok projede aynı adımlar |
+
+## script.txt biçimi
+Başlıklar `# anahtar: değer`; her satır bir cümle; `---` yeni ses kaydı; etiketler: `{phone}` `{num=7:47|ETİKET}` `{wave}` `{glitch=start}` `{glitch=end}`; `[lyric search=a-b lang=en] … [/lyric]` ile şarkıdan söz anı eklenir (`İngilizce = Türkçe`, sonuna `!` = büyük).
+Elle ince ayar için `project.json`: cue'lar `sN`, `sN.end`, `sN.wK` + `dt` ile bağlanır.
 
 ## Bilinen sınırlar
-- Şarkı sözü kelime zamanı otomatik değil: lirik an `lyric.song_start/dur` ile elle verilir.
-- Ses karışımı sayısal olarak (LUFS/peak) doğrulanır; kulakla dinleme sizde.
-- Telif: şarkı/fotoğraf sorumluluğu yayıncıdadır.
+- Şarkı sözü zamanı **yaklaşık** (başlangıç ~±1 sn): Demucs ağırlıkları indirilebilirse vokal ayrılarak daha iyi olur, yoksa ham miks kullanılır. Kesin zaman için `project.json`'da elle düzeltin.
+- `check` sayısal; ses kulakla dinlenmeli. Kelime zamanları Whisper'dan, yaklaşık.
+- Otomatik şablon bir **ilk taslaktır**: fotoğraf/kırpma seçimini `project.json`'da elle iyileştirin.
+- Telif: şarkı ve görseller yayıncının sorumluluğundadır; ağırlık/şarkı/fotoğraf repoya dahil değildir.
 
-## Caption şablonu
-`<kanca cümlesi>` + 2-3 satır özet + CTA ("Kaydet. Direndiğin biri aklına gelirse gönder.") + 5-8 hashtag.
-
-## Kurulum notu
-Real-ESRGAN ağırlığı repoda yok: `models/RealESRGAN_x4plus.pth` dosyasını resmi Real-ESRGAN v0.1.0 release'inden indirin.
-`projects/<slug>/assets/` (şarkı, ses, fotoğraf) repoya dahil edilmez; örnek: `projects/tame-impala-let-it-happen/project.json`.
+Mimari: `engine/` (HTML canvas + Playwright → ffmpeg), `tools/` (python), `reel.py` (CLI).

@@ -4,9 +4,9 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
 (async () => {
   const pdir = path.resolve(process.argv[2]), mode = process.argv[3] || 'full';
   const work = path.join(pdir, 'work'), tl = JSON.parse(fs.readFileSync(path.join(work, 'timeline.json')));
-  const FPS = 25, TOTAL = tl.total;
+  const PREV = !!process.env.PREVIEW; const FPS = PREV ? 12 : 25, TOTAL = tl.total;
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: PREV ? 0.5 : 1 });
   page.on('console', m => console.log('console:', m.text()));
   page.on('pageerror', e => console.log('pageerror:', e.message));
   await page.goto('file://' + path.join(__dirname, 'engine.html'));
@@ -23,12 +23,12 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
     const times = JSON.parse(process.argv[4]); const dir = path.join(work, 'shots'); fs.mkdirSync(dir, { recursive: true });
     for (const t of times) { await page.evaluate(t => render(t), t); await page.screenshot({ path: path.join(dir, `t${String(t).replace('.', '_')}.jpg`), type: 'jpeg', quality: 80 }); }
   } else {
-    const out = path.join(work, 'silent.mp4');
-    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'fast', '-crf', '18', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const out = path.join(work, PREV ? 'preview_silent.mp4' : 'silent.mp4');
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', PREV ? 'veryfast' : 'fast', '-crf', PREV ? '30' : '18', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round(FPS * TOTAL);
     for (let i = 0; i < n; i++) {
       await page.evaluate(t => render(t), i / FPS);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
+      const buf = await page.screenshot({ type: 'jpeg', quality: PREV ? 60 : 93 });
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       if (i % 100 === 0) console.log('frame', i, '/', n);
     }
