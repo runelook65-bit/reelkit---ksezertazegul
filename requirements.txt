@@ -1,0 +1,8 @@
+# python
+librosa
+faster-whisper
+soundfile
+numpy
+pillow
+torch   # sadece upscale için (CPU yeterli)
+# node (global): playwright   |  sistem: ffmpeg

@@ -1,0 +1,7 @@
+models/*.pth
+__pycache__/
+projects/*/assets/
+projects/*/work/
+*.mp4
+*.wav
+*.mp3

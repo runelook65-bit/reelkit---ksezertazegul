@@ -1,0 +1,689 @@
+{
+ "slug": "tame-impala-let-it-happen",
+ "title": "Tame Impala – Let It Happen",
+ "brand": "cicero",
+ "cta": "Kaydet. Direndiğin biri aklına gelirse gönder.",
+ "hl_words": [
+  "Kevin",
+  "Parker"
+ ],
+ "language": "tr",
+ "song": {
+  "file": "assets/song.wav",
+  "intro_offset": 1.29927
+ },
+ "photos": [
+  {
+   "name": "purple",
+   "file": "photos/p01.jpg",
+   "bw": false
+  },
+  {
+   "name": "glasses",
+   "file": "photos/p02.jpg",
+   "bw": false
+  },
+  {
+   "name": "tiny",
+   "file": "photos/p03.jpg",
+   "bw": false
+  },
+  {
+   "name": "face",
+   "file": "photos/p04.jpg",
+   "bw": false
+  },
+  {
+   "name": "album",
+   "file": "photos/p05.jpg",
+   "bw": false
+  },
+  {
+   "name": "green",
+   "file": "photos/p06.jpg",
+   "bw": false
+  },
+  {
+   "name": "album2",
+   "file": "photos/p07.webp",
+   "bw": false
+  },
+  {
+   "name": "stage",
+   "file": "photos/p08.png",
+   "bw": false
+  },
+  {
+   "name": "hatdrink",
+   "file": "photos/p09.png",
+   "bw": true
+  },
+  {
+   "name": "hatarms",
+   "file": "photos/p10.png",
+   "bw": true
+  },
+  {
+   "name": "bwmic",
+   "file": "photos/p11.png",
+   "bw": true
+  },
+  {
+   "name": "bwguitar",
+   "file": "photos/p12.webp",
+   "bw": true
+  },
+  {
+   "name": "pink",
+   "file": "photos/p13.webp",
+   "bw": false
+  },
+  {
+   "name": "orange",
+   "file": "photos/p14.png",
+   "bw": false
+  }
+ ],
+ "voice": {
+  "parts": [
+   {
+    "file": "assets/vo_a.mp3",
+    "sentences": [
+     "s0",
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "s8",
+     "s9",
+     "s10",
+     "s11"
+    ]
+   },
+   {
+    "file": "assets/vo_b.mp3",
+    "gap": 0.33,
+    "sentences": [
+     "s12",
+     "s13",
+     "s14",
+     "s15",
+     "s16",
+     "s17",
+     "s18",
+     "s19",
+     "s20",
+     "s21",
+     "s22",
+     "s23"
+    ]
+   }
+  ]
+ },
+ "script": [
+  {
+   "id": "s0",
+   "text": "Bu şarkı sana yazılmadı."
+  },
+  {
+   "id": "s1",
+   "text": "Kevin Parker bunu kendine yazdı."
+  },
+  {
+   "id": "s2",
+   "text": "Değişmeye direnen, eski kendine."
+  },
+  {
+   "id": "s3",
+   "text": "Tame Impala, Let It Happen."
+  },
+  {
+   "id": "s4",
+   "text": "Currents albümünün açılış parçası."
+  },
+  {
+   "id": "s5",
+   "text": "Tam yedi dakika kırk yedi saniye."
+  },
+  {
+   "id": "s6",
+   "text": "Radyo versiyonu sadece dört dakika."
+  },
+  {
+   "id": "s7",
+   "text": "Parker kısaltmadı."
+  },
+  {
+   "id": "s8",
+   "text": "Çünkü direnmeyi bırakmak zaman alır."
+  },
+  {
+   "id": "s9",
+   "text": "Üstelik albümdeki her enstrümanı tek başına çaldı."
+  },
+  {
+   "id": "s10",
+   "text": "Kendi kendine konuşan biri gibi."
+  },
+  {
+   "id": "s11",
+   "text": "Nakarat bir emir gibi duyuluyor."
+  },
+  {
+   "id": "s12",
+   "text": "Ama aslında bir izin."
+  },
+  {
+   "id": "s13",
+   "text": "Ortada ritim bozuluyor."
+  },
+  {
+   "id": "s14",
+   "text": "Şarkı, plak atlıyormuş gibi sekiyor."
+  },
+  {
+   "id": "s15",
+   "text": "Bu bir hata değil."
+  },
+  {
+   "id": "s16",
+   "text": "Kontrolü bırakmanın sesi."
+  },
+  {
+   "id": "s17",
+   "text": "Sonda kelimeler bile bitiyor."
+  },
+  {
+   "id": "s18",
+   "text": "Parker anlaşılmaz sesler çıkarıyor."
+  },
+  {
+   "id": "s19",
+   "text": "Direnç bitince söz de bitiyor."
+  },
+  {
+   "id": "s20",
+   "text": "Akıntıya karşı yüzmeyi bırakmak, pes etmek değil."
+  },
+  {
+   "id": "s21",
+   "text": "Yönü seçmeyi bırakıp, nereye gittiğini duymaya başlamak."
+  },
+  {
+   "id": "s22",
+   "text": "Bu şarkı sana yazılmadı."
+  },
+  {
+   "id": "s23",
+   "text": "Ama sana lazım."
+  }
+ ],
+ "lyric": {
+  "after": "s10",
+  "pad": 0.3,
+  "song_start": 33.07,
+  "dur": 10.25,
+  "lines": [
+   {
+    "d0": 0,
+    "d1": 2.87,
+    "en": "But not really as loud as",
+    "tr": "Ama o kadar da yüksek değil"
+   },
+   {
+    "d0": 2.87,
+    "d1": 6.24,
+    "en": "the voice saying",
+    "tr": "o ses kadar:"
+   },
+   {
+    "d0": 6.24,
+    "d1": 8.17,
+    "en": "Let it happen",
+    "tr": "Olmasına izin ver",
+    "big": 1,
+    "crop": [
+     "pink",
+     0.5,
+     0.3,
+     1.5,
+     1.85
+    ]
+   },
+   {
+    "d0": 8.17,
+    "d1": 10.25,
+    "en": "Let it happen",
+    "tr": "Olmasına izin ver",
+    "big": 1,
+    "crop": [
+     "album",
+     0.55,
+     0.62,
+     1.05,
+     1.5
+    ]
+   }
+  ],
+  "crops": [
+   [
+    "purple",
+    0.33,
+    0.25,
+    2.0,
+    2.3
+   ],
+   [
+    "pink",
+    0.42,
+    0.3,
+    1.6,
+    1.8
+   ],
+   [
+    "bwmic",
+    0.66,
+    0.38,
+    1.5,
+    1.8
+   ],
+   [
+    "orange",
+    0.5,
+    0.4,
+    1.6,
+    1.8
+   ],
+   [
+    "purple",
+    0.38,
+    0.7,
+    2.0,
+    2.2
+   ],
+   [
+    "green",
+    0.5,
+    0.25,
+    1.6,
+    1.8
+   ]
+  ]
+ },
+ "cues": [
+  {
+   "at": "s1.w4",
+   "type": "photo",
+   "params": [
+    "glasses",
+    0.5,
+    0.35,
+    1.8,
+    2.1
+   ],
+   "dt": 0.17
+  },
+  {
+   "at": "s2.w1",
+   "type": "photo",
+   "params": [
+    "glasses",
+    0.42,
+    0.74,
+    1.6,
+    1.8
+   ],
+   "dt": 0.2
+  },
+  {
+   "at": "s3",
+   "type": "phone",
+   "params": {
+    "k": 0
+   },
+   "dt": 0.11
+  },
+  {
+   "at": "s5.w1",
+   "type": "num",
+   "params": {
+    "n": "7:47",
+    "label": "ALBÜM VERSİYONU",
+    "crop": [
+     "purple",
+     0.33,
+     0.4,
+     1.3,
+     1.6
+    ]
+   },
+   "dt": -0.39
+  },
+  {
+   "at": "s5.end",
+   "type": "num",
+   "params": {
+    "n": "4:16",
+    "label": "RADYO VERSİYONU",
+    "color": "#ff6aa8",
+    "crop": [
+     "green",
+     0.5,
+     0.25,
+     1.4,
+     1.7
+    ]
+   },
+   "dt": -0.22
+  },
+  {
+   "at": "s6.end",
+   "type": "photo",
+   "params": [
+    "orange",
+    0.5,
+    0.4,
+    1.5,
+    1.8
+   ],
+   "dt": 0.11
+  },
+  {
+   "at": "s7.end",
+   "type": "wave",
+   "params": {
+    "cols": [
+     "#220a24",
+     "#ffb3a8"
+    ],
+    "sphere": 0
+   },
+   "dt": 0.14
+  },
+  {
+   "at": "s8.w3",
+   "type": "photo",
+   "params": [
+    "bwmic",
+    0.66,
+    0.38,
+    1.5,
+    1.8
+   ],
+   "dt": -0.13
+  },
+  {
+   "at": "s8.end",
+   "type": "photo",
+   "params": [
+    "hatarms",
+    0.55,
+    0.5,
+    1.5,
+    1.8
+   ],
+   "dt": 0.15
+  },
+  {
+   "at": "s9.w3",
+   "type": "photo",
+   "params": [
+    "stage",
+    0.5,
+    0.3,
+    1.2,
+    1.5
+   ],
+   "dt": 0.05
+  },
+  {
+   "at": "s9.end",
+   "type": "photo",
+   "params": [
+    "bwguitar",
+    0.5,
+    0.35,
+    1.6,
+    1.8
+   ]
+  },
+  {
+   "at": "s11",
+   "type": "photo",
+   "params": [
+    "album2",
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ],
+   "dt": 0.08
+  },
+  {
+   "at": "s11.end",
+   "type": "photo",
+   "params": [
+    "tiny",
+    0.5,
+    0.5,
+    1.1,
+    1.3
+   ],
+   "dt": 0.33
+  },
+  {
+   "at": "s12.w2",
+   "type": "photo",
+   "params": [
+    "pink",
+    0.42,
+    0.3,
+    1.7,
+    1.95
+   ],
+   "dt": 0.09,
+   "overlay": {
+    "word": "izin.",
+    "color": "#ffeb3b",
+    "size": 430,
+    "y": 760
+   }
+  },
+  {
+   "at": "s17",
+   "type": "photo",
+   "params": [
+    "hatdrink",
+    0.5,
+    0.45,
+    1.3,
+    1.6
+   ],
+   "dt": -0.09
+  },
+  {
+   "at": "s18.w3",
+   "type": "photo",
+   "params": [
+    "face",
+    0.5,
+    0.4,
+    1.3,
+    1.7
+   ],
+   "dt": -0.04
+  },
+  {
+   "at": "s20.w2",
+   "type": "wave",
+   "params": {
+    "cols": [
+     "#12082a",
+     "#ffd0a0"
+    ],
+    "sphere": 0
+   },
+   "dt": 0.1
+  },
+  {
+   "at": "s20.w4",
+   "type": "photo",
+   "params": [
+    "green",
+    0.5,
+    0.25,
+    1.6,
+    1.8
+   ],
+   "dt": 0.05
+  },
+  {
+   "at": "s20.end",
+   "type": "phone",
+   "params": {
+    "k": 1
+   },
+   "dt": 0.07
+  },
+  {
+   "at": "s22",
+   "type": "photo",
+   "params": [
+    "album",
+    0.55,
+    0.62,
+    1.05,
+    1.5
+   ],
+   "dt": -0.15
+  },
+  {
+   "at": "s22.end",
+   "type": "wave",
+   "params": {
+    "cols": [
+     "#1a0b30",
+     "#cdb4ff"
+    ],
+    "sphere": 1
+   },
+   "dt": 0.12
+  }
+ ],
+ "hook_underlay": [
+  "bwmic",
+  0.66,
+  0.38,
+  1.5,
+  1.8
+ ],
+ "glitch": {
+  "from": "s13.w0",
+  "to": "s17.w0",
+  "seq": [
+   [
+    "bwmic",
+    0.66,
+    0.38,
+    1.25,
+    1.3
+   ],
+   [
+    "face",
+    0.5,
+    0.4,
+    1.2,
+    1.3
+   ],
+   [
+    "tiny",
+    0.5,
+    0.5,
+    1.0,
+    1.05
+   ],
+   [
+    "pink",
+    0.42,
+    0.3,
+    1.8,
+    1.9
+   ],
+   [
+    "hatdrink",
+    0.5,
+    0.45,
+    1.3,
+    1.4
+   ],
+   [
+    "green",
+    0.5,
+    0.25,
+    1.4,
+    1.5
+   ],
+   [
+    "hatarms",
+    0.55,
+    0.5,
+    1.4,
+    1.5
+   ],
+   [
+    "orange",
+    0.5,
+    0.4,
+    1.5,
+    1.6
+   ]
+  ]
+ },
+ "dissolves": [
+  {
+   "from": "s17.w1",
+   "to": "s20.w2",
+   "lines": [
+    "kelimeler",
+    "bitiyor"
+   ]
+  }
+ ],
+ "hero": {
+  "first": 9,
+  "last": 9
+ },
+ "phone": {
+  "art": "album",
+  "date": "Cumartesi, 27 Mayıs",
+  "time": "1:21",
+  "title": "Let It Happen",
+  "sub": "Tame Impala — Currents"
+ },
+ "cover": {
+  "crop": [
+   "purple",
+   0.33,
+   0.3,
+   1.9,
+   1.9
+  ],
+  "kicker": "TAME IMPALA · LET IT HAPPEN",
+  "lines": [
+   {
+    "text": "bu şarkı"
+   },
+   {
+    "text": "sana"
+   },
+   {
+    "text": "yazılmadı.",
+    "color": "#ffeb3b"
+   }
+  ]
+ },
+ "end_hold": 3.0
+}
