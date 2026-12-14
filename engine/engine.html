@@ -110,7 +110,7 @@ function lyricScene(t){
     if(t>=a&&t<b){
       const k=sm((t-a)/0.14),fade=1-sm((t-(b-0.12))/0.12)*(b<LY1?1:0);
       boxText(en,W/2,big?930:985,big?178:118,{serif:true,alpha:k*fade,color:'#ffeb3b',scale:lerp(0.93,1,k)});
-      subText(tr,W/2,big?1150:1190,52,{alpha:k*fade,scale:lerp(0.93,1,k),weight:800});
+      subText(tr,W/2,big?1150:1190,capSize(),{alpha:k*fade,scale:lerp(0.93,1,k),weight:800});
     }
   }
 }
@@ -297,7 +297,7 @@ function boxText(str,x,y,size,o={}){
   } else ctx.fillText(str,0,0);
   ctx.restore();
 }
-const CAP_SIZE=66,CAP_LH=80;  // konum: project.json caption_y (vars. 1200) / caption_y_phone (vars. 1440)
+const capSize=()=>PRJ.caption_size||50,CAPUP=()=>PRJ.caption_upper!==false;  // vars: 50 px, BÜYÜK HARF (tr)  // konum: project.json caption_y (vars. 1200) / caption_y_phone (vars. 1440)
 function capLines(str,size){
   ctx.save();ctx.font=`800 ${size}px "Syne",Arial,sans-serif`;
   const words=str.split(' '),fits=s=>ctx.measureText(s).width<=950;
@@ -310,8 +310,10 @@ function capLines(str,size){
   ctx.restore();return out;
 }
 function subText(str,x,yBase,size,o){
-  const ls=capLines(str,size);
-  ls.forEach((ln,i)=>boxText(ln,x,yBase+(i-(ls.length-1))*CAP_LH*size/CAP_SIZE,size,Object.assign({noFit:true,strokeW:0.22,strokeC:'rgba(0,0,0,.88)'},o)));
+  if(CAPUP())str=str.toLocaleUpperCase('tr-TR');
+  let ls=capLines(str,size);
+  {ctx.save();ctx.font=`800 ${size}px "Syne",Arial,sans-serif`;const mw=Math.max(...ls.map(l=>ctx.measureText(l).width));ctx.restore();if(mw>940)size=Math.floor(size*940/mw)}  // uzun satır: kenara taşmasın
+  ls.forEach((ln,i)=>boxText(ln,x,yBase+(i-(ls.length-1))*size*1.22,size,Object.assign({noFit:true,strokeW:0.22,strokeC:'rgba(0,0,0,.88)'},o)));
 }
 function caption(t){
   for(const c of CHUNKS){
@@ -330,7 +332,7 @@ function caption(t){
         // büyük overlay kelime ekrandayken alt yazı gizlenir (aynı kelimeyi iki kez göstermemek için)
         return;
       }else{
-        subText(str,W/2,CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05)?(PRJ.caption_y_phone||1440):(PRJ.caption_y||1200),CAP_SIZE,{alpha:k,scale:lerp(0.92,1,k)});
+        subText(str,W/2,CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05)?(PRJ.caption_y_phone||1390):(PRJ.caption_y||1135),capSize(),{alpha:k,scale:lerp(0.92,1,k)});
       }
       return;
     }
@@ -349,13 +351,15 @@ function igIcon(cx,cy,s,col,a){
   ctx.beginPath();ctx.arc(cx+s*0.27,cy-s*0.27,s*0.055,0,7);ctx.fill();
   ctx.restore();
 }
-function badge(t){
+function badge(t,yo){
+  // marka: altyazının hemen altında, soluk el yazısı
   if(t<1.6||t>EC-0.4||!PRJ.brand)return;
-  const a=sm((t-1.6)/0.5)*0.92;
+  const a=sm((t-1.6)/0.5)*0.55;
+  const ph=CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05);
+  const y=(yo!==undefined?yo:(ph?(PRJ.caption_y_phone||1390):(PRJ.caption_y||1135)))+Math.round(capSize()*1.55);
   ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.font='italic 400 54px "Instrument Serif",Georgia,serif';ctx.letterSpacing='2px';
-  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=14;ctx.fillStyle='#fff';ctx.fillText(PRJ.brand,930,(PRJ.brand_y||250));
-  ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(900,(PRJ.brand_y||250)+32,60,2);
+  ctx.font='italic 400 62px "Instrument Serif",Georgia,serif';ctx.letterSpacing='2px';
+  ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=12;ctx.fillStyle='#fff';ctx.fillText(PRJ.brand,W/2,y);
   ctx.restore();
 }
 
@@ -367,7 +371,7 @@ function render(tReal){
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   let t=tReal;
   if(tReal>=LY0&&tReal<LY1){
-    lyricScene(tReal);badge(LY0);
+    lyricScene(tReal);badge(LY0,1190);
     ctx.save();ctx.globalAlpha=0.05;for(let i=0;i<260;i++){ctx.fillStyle=rnd(i+Math.floor(tReal*25)*7)>0.5?'#fff':'#000';ctx.fillRect(rnd(i*3.1+tReal)*W,rnd(i*5.7+tReal*2)*H,3,3)}ctx.restore();
     return;
   }
