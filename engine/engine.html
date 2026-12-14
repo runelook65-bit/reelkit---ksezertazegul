@@ -326,6 +326,9 @@ function caption(t){
         const lines=splitHero(str);
         const fade=1-sm((t-HFADE)/0.5);
         lines.forEach((ln,i)=>boxText(ln,W/2,860+i*170,170,{serif:true,alpha:k*fade,blur:(1-k)*10,scale:lerp(1.05,1,k)}));
+      }else if(!(t>=GL0&&t<GL1)&&CUES.some(c=>c[4]&&t>=c[0]&&t<c[1])){
+        // büyük overlay kelime ekrandayken alt yazı gizlenir (aynı kelimeyi iki kez göstermemek için)
+        return;
       }else{
         subText(str,W/2,CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05)?(PRJ.caption_y_phone||1440):(PRJ.caption_y||1200),CAP_SIZE,{alpha:k,scale:lerp(0.92,1,k)});
       }

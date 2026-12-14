@@ -42,6 +42,9 @@ Elle ince ayar için `project.json`: cue'lar `sN`, `sN.end`, `sN.wK` + `dt` ile 
 Meta reklam güvenli alanına (üst 269, alt 672→y 1248, yan 65 px) ve gevşek organik şablona (üst 220, alt 420→y 1500) göre denetler.
 Telefon mockup'ı üst kenarı güvenli alanın altında (`#phone{top:285px}`, engine/engine.html). Kaynaklar resmî değil, üçüncü taraf; gerçek telefonda doğrulayın.
 
+## Kural: overlay kelime varken alt yazı yok
+Bir cue'da büyük `overlay` kelime (ör. `{"word":"izin.","size":430}`) ekrandayken küçük alt yazı otomatik gizlenir (aynı kelime iki kez görünmesin diye). Glitch penceresinde overlay çizilmediği için alt yazı geri gelir. Tüm projelerde geçerli.
+
 ## Bilinen sınırlar
 - Şarkı sözü zamanı **yaklaşık** (başlangıç ~±1 sn): Demucs ağırlıkları indirilebilirse vokal ayrılarak daha iyi olur, yoksa ham miks kullanılır. Kesin zaman için `project.json`'da elle düzeltin.
 - `check` sayısal; ses kulakla dinlenmeli. Kelime zamanları Whisper'dan, yaklaşık.
