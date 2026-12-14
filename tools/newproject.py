@@ -54,6 +54,10 @@ def run(pdir,script=None):
     if glitch.get('from') and glitch.get('to'):glitch['seq']=seq
     else:glitch=None
     phone_art=N[0]
+    SER={}
+    if H.get('series'):   # seri ön ayarı: series/<ad>/series.json (tema, ortak CTA, etiket, hashtag)
+        sp=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'series',H['series'],'series.json')
+        if os.path.exists(sp):SER=json.load(open(sp,encoding='utf-8'))
     P={'slug':os.path.basename(pdir),'title':H.get('title',os.path.basename(pdir)),'brand':H.get('brand','cicero'),'cta':H.get('cta','Kaydet.'),
        'hl_words':H.get('highlight','').split(),'hashtags':H.get('hashtags','').split(),'language':H.get('lang','tr'),
        'song':{'file':H.get('song','assets/song.wav'),'intro_offset':float(H.get('intro_offset',1.3))},'photos':photos,
@@ -69,6 +73,12 @@ def run(pdir,script=None):
         a,b=[float(x) for x in L.get('search','0-60').split('-')]
         P['lyric_source']={'lang':L.get('lang','en'),'search':[a,b],'lines':L['lines']}
         P['lyric']={'after':L['after'],'pad':0.3,'song_start':a,'dur':10.0,'lines':[dict(d0=2.5*i,d1=2.5*(i+1),**l) for i,l in enumerate(L['lines'])],'crops':[nxt() for _ in range(6)]}
+    if SER:
+        P['theme']=SER.get('theme');P['cta']=H.get('cta') or SER.get('cta',P['cta'])
+        P['hashtags']=list(dict.fromkeys(P['hashtags']+SER.get('hashtags',[])))
+        if H.get('episode'):P['episode_label']='%s · %02d'%(SER.get('label',H['series'].upper()),int(H['episode']))
+        for k in ('caption_size','brand_logo_w'):
+            if k in SER:P[k]=SER[k]
     if H.get('style')=='long-hold':   # referans yapı: siyah açılış, 20 vuruşluk (~7 sn) uzun kareler, lirik çubukları, baştan müzik
         P['cues']=[];P['auto_cues']={'start':'s1','hold_sec':float(H.get('hold_sec',0)) or None}
         P['hero']={'first':0,'last':0};P['lyric_style']='bars';P['mix']={'style':'flat'};P['caption_size']=44

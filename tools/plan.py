@@ -67,7 +67,7 @@ def run(pdir):
         lyric={'start':round(L,3),'dur':D,'song_start':ly['song_start'],'lines':lines,'crops':[crop(c) for c in ly['crops']]}
     proj=dict(p);proj['cover']=dict(p['cover'],crop=crop(p['cover']['crop'])) if p.get('cover') else {}
     phone_cue=next((c for c in cues if c[2]=='phone'),None)
-    tl={'project':{k:proj.get(k) for k in ['brand','cta','hl_words','phone','cover','lyric_style','transition_dur','beat_pulse','cut_glitch','brand_logo','brand_logo_w','caption_y','caption_y_phone','brand_y','caption_size','caption_upper','brand_gap']},
+    tl={'project':{k:proj.get(k) for k in ['brand','cta','hl_words','phone','cover','lyric_style','transition_dur','theme','episode_label','episode_y','beat_pulse','cut_glitch','brand_logo','brand_logo_w','caption_y','caption_y_phone','brand_y','caption_size','caption_upper','brand_gap']},
         'photos':[{'name':x['name'],'file':x['file'],'bw':x.get('bw',False)} for x in p['photos']],
         'beats':beats,'hb':an.get('hb') or (sorted([b-a for a,b in zip(beats,beats[1:])])[len(beats)//2]/2),'soff':soff,'cues':cues,'glitch':glitch,'glitch_seq':gseq,'dissolves':diss,'lyric':lyric,
         'hero0':hero0,'hero1':hero1,'hfade':hfade,'ec':ec,'eoc':eoc,'hero_n':[hero['first'],hero['last']],

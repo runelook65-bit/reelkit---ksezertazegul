@@ -89,3 +89,8 @@ Medya dosyaları (`assets/`, `work/`) repoda tutulmaz; yeniden üretmek için ke
               {"from":"them","t":4.5,"typing":1.3,"text":"…"}]}
 ```
 `t` sahnenin başından saniye, `typing` yazıyor göstergesinin süresi, `from`: `me` (mavi) / `them` (gri).
+
+## Seri desteği (ör. Dune)
+
+`series/<ad>/series.json` seri ön ayarını tutar: tema (renk filtresi: `grad`, `wash`, `soft`, `lift`, `accent`), ortak CTA, hashtag'ler, etiket. Script başlığına `# series: dune` ve `# episode: 3` yazılırsa proje bu ön ayarı alır, köşede "DUNE · 03" etiketi çıkar. Bölüm metinleri `series/dune/ep01.txt` …; görsel prompt'ları `series/dune/gemini_prompts.md`.
+Yeni bölüm: fotoğrafları `projects/dune-01/assets/photos/` altına koy, ardından `python3 reel.py new /home/user/projects/dune-01 series/dune/ep01.txt`.
