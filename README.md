@@ -72,3 +72,9 @@ Fotoğraf sahneleri arasında varsayılan olarak 0.45 sn çapraz çözülme (cro
 ## Hibrit imza efektleri (long-hold + bizim tarz)
 
 `project.json`: `"beat_pulse": 0.03` (beat'e kilitli zoom nabzı), `"cut_glitch": true` (geçişte 0.24 sn şerit kayması + RGB ayrışma; çapraz çözülmenin üstüne biner). İkisi de varsayılan kapalı.
+
+## Örnek projeler
+
+`projects/daft-punk-instant-crush/` — kayıtlı en güncel kurgu: sert kesimler + glitch + telefon sahnesi, yeni altyazı sistemi, siyah açılış kancası, flat müzik girişi.
+`projects/daft-punk-instant-crush-lh/` — long-hold hibrit sürüm (çapraz geçiş, `beat_pulse`, `cut_glitch`, siyah açılış).
+Medya dosyaları (`assets/`, `work/`) repoda tutulmaz; yeniden üretmek için kendi şarkı/foto/ses dosyalarını `assets/` altına koy.

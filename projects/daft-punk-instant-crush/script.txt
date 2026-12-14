@@ -1,0 +1,33 @@
+# title: Daft Punk – Instant Crush
+# brand: cicero
+# cta: Kaydet. Anında kapıldığın birine gönder.
+# lang: tr
+# hashtags: #daftpunk #instantcrush #juliancasablancas #thestrokes #randomaccessmemories #müzik #şarkı #reels
+# highlight: robotun
+# phone_title: Instant Crush
+# phone_sub: Daft Punk — Random Access Memories
+# cover_kicker: DAFT PUNK · INSTANT CRUSH
+# intro_offset: 1.3
+Hiçbir robotun sana aşk şarkısı söylediğini duydun mu?
+Duydun. Yalnızca farkında değildin.
+Daft Punk'ın kaskları hep yüzünü sakladı.
+Bu şarkıda sesini de sakladılar.
+Mikrofonu Julian Casablancas'a verdiler. The Strokes'un o isyankâr sesine.
+Peki ne yaptılar? Sesini vokoderin içine gömdüler.
+Kim konuşuyor artık? İnsan mı, makine mi?
+Albüm versiyonu beş buçuk dakika. {num=5:38|ALBÜM VERSİYONU}
+Radyo versiyonu üç buçuk. {num=3:30|RADYO VERSİYONU}
+İki dakika eksik. İki dakikalık his.
+Şimdi dinle. Ve bunu kendin duy.
+[lyric search=27-45 lang=en]
+I didn't wanna be the one to forget = Unutan taraf olmak istemedim
+I thought of everything I'd never regret = Asla pişman olmayacağım her şeyi düşündüm !
+[/lyric]
+---
+Bazı şarkılar seni ilk dinleyişte vurur.
+Instant Crush ise ilk dinleyişte bile eski bir anı gibi gelir. {phone}
+Bir tarafta soğuk bir sentezleyici, diğer tarafta sıcacık bir gitar. {glitch=start}
+Biri mesafe koyar, diğeri yaklaşır.
+Ve ikisi aynı şarkıda, aynı anda, yan yana durur. {glitch=end}
+Belki aşk dediğin şey de budur. {wave}
+Soğuk bir dünyada sıcak kalabilmek.

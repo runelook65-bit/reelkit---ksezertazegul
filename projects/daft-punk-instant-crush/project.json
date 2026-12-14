@@ -1,0 +1,580 @@
+{
+ "slug": "daft-punk-instant-crush",
+ "title": "Daft Punk – Instant Crush",
+ "brand": "cicero",
+ "cta": "Kaydet. Anında kapıldığın birine gönder.",
+ "hl_words": [
+  "robotun"
+ ],
+ "hashtags": [
+  "#daftpunk",
+  "#instantcrush",
+  "#juliancasablancas",
+  "#thestrokes",
+  "#randomaccessmemories",
+  "#müzik",
+  "#şarkı",
+  "#reels"
+ ],
+ "language": "tr",
+ "song": {
+  "file": "assets/song.wav",
+  "intro_offset": 1.3
+ },
+ "photos": [
+  {
+   "name": "p01",
+   "file": "photos/p01.jpg",
+   "bw": false
+  },
+  {
+   "name": "p02",
+   "file": "photos/p02.jpg",
+   "bw": false
+  },
+  {
+   "name": "p03",
+   "file": "photos/p03.jpg",
+   "bw": false
+  },
+  {
+   "name": "p04",
+   "file": "photos/p04.jpg",
+   "bw": false
+  },
+  {
+   "name": "p05",
+   "file": "photos/p05.jpg",
+   "bw": false
+  },
+  {
+   "name": "p06",
+   "file": "photos/p06.jpg",
+   "bw": false
+  },
+  {
+   "name": "p07",
+   "file": "photos/p07.jpg",
+   "bw": false
+  },
+  {
+   "name": "p08",
+   "file": "photos/p08.jpg",
+   "bw": false
+  },
+  {
+   "name": "p09",
+   "file": "photos/p09.jpg",
+   "bw": false
+  },
+  {
+   "name": "p10",
+   "file": "photos/p10.jpg",
+   "bw": false
+  },
+  {
+   "name": "p11",
+   "file": "photos/p11.jpg",
+   "bw": false
+  },
+  {
+   "name": "p12",
+   "file": "photos/p12.jpg",
+   "bw": false
+  },
+  {
+   "name": "p13",
+   "file": "photos/p13.jpg",
+   "bw": false
+  },
+  {
+   "name": "p14",
+   "file": "photos/p14.jpg",
+   "bw": false
+  }
+ ],
+ "voice": {
+  "parts": [
+   {
+    "file": "assets/vo_a.mp3",
+    "sentences": [
+     "s0",
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   },
+   {
+    "file": "assets/vo_b.mp3",
+    "sentences": [
+     "s11",
+     "s12",
+     "s13",
+     "s14",
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "gap": 0.33
+   }
+  ]
+ },
+ "script": [
+  {
+   "id": "s0",
+   "text": "Hiçbir robotun sana aşk şarkısı söylediğini duydun mu?"
+  },
+  {
+   "id": "s1",
+   "text": "Duydun. Yalnızca farkında değildin."
+  },
+  {
+   "id": "s2",
+   "text": "Daft Punk'ın kaskları hep yüzünü sakladı."
+  },
+  {
+   "id": "s3",
+   "text": "Bu şarkıda sesini de sakladılar."
+  },
+  {
+   "id": "s4",
+   "text": "Mikrofonu Julian Casablancas'a verdiler. The Strokes'un o isyankâr sesine."
+  },
+  {
+   "id": "s5",
+   "text": "Peki ne yaptılar? Sesini vokoderin içine gömdüler."
+  },
+  {
+   "id": "s6",
+   "text": "Kim konuşuyor artık? İnsan mı, makine mi?"
+  },
+  {
+   "id": "s7",
+   "text": "Albüm versiyonu beş buçuk dakika."
+  },
+  {
+   "id": "s8",
+   "text": "Radyo versiyonu üç buçuk."
+  },
+  {
+   "id": "s9",
+   "text": "İki dakika eksik. İki dakikalık his."
+  },
+  {
+   "id": "s10",
+   "text": "Şimdi dinle. Ve bunu kendin duy."
+  },
+  {
+   "id": "s11",
+   "text": "Bazı şarkılar seni ilk dinleyişte vurur."
+  },
+  {
+   "id": "s12",
+   "text": "Instant Crush ise ilk dinleyişte bile eski bir anı gibi gelir."
+  },
+  {
+   "id": "s13",
+   "text": "Bir tarafta soğuk bir sentezleyici, diğer tarafta sıcacık bir gitar."
+  },
+  {
+   "id": "s14",
+   "text": "Biri mesafe koyar, diğeri yaklaşır."
+  },
+  {
+   "id": "s15",
+   "text": "Ve ikisi aynı şarkıda, aynı anda, yan yana durur."
+  },
+  {
+   "id": "s16",
+   "text": "Belki aşk dediğin şey de budur."
+  },
+  {
+   "id": "s17",
+   "text": "Soğuk bir dünyada sıcak kalabilmek."
+  }
+ ],
+ "cues": [
+  {
+   "at": "s1",
+   "type": "photo",
+   "params": [
+    "p09",
+    0.5,
+    0.35,
+    1.8,
+    2.1
+   ]
+  },
+  {
+   "at": "s2",
+   "type": "photo",
+   "params": [
+    "p10",
+    0.42,
+    0.74,
+    1.6,
+    1.8
+   ]
+  },
+  {
+   "at": "s3",
+   "type": "photo",
+   "params": [
+    "p11",
+    0.5,
+    0.4,
+    1.5,
+    1.8
+   ]
+  },
+  {
+   "at": "s4",
+   "type": "photo",
+   "params": [
+    "p12",
+    0.66,
+    0.38,
+    1.5,
+    1.8
+   ]
+  },
+  {
+   "at": "s5",
+   "type": "photo",
+   "params": [
+    "p13",
+    0.55,
+    0.5,
+    1.5,
+    1.8
+   ]
+  },
+  {
+   "at": "s6",
+   "type": "photo",
+   "params": [
+    "p14",
+    0.5,
+    0.3,
+    1.2,
+    1.5
+   ]
+  },
+  {
+   "at": "s7.w0",
+   "type": "num",
+   "params": {
+    "n": "5:38",
+    "label": "ALBÜM VERSİYONU",
+    "crop": [
+     "p01",
+     0.5,
+     0.35,
+     1.6,
+     1.8
+    ]
+   }
+  },
+  {
+   "at": "s8.w0",
+   "type": "num",
+   "params": {
+    "n": "3:30",
+    "label": "RADYO VERSİYONU",
+    "crop": [
+     "p02",
+     0.5,
+     0.5,
+     1.05,
+     1.3
+    ]
+   }
+  },
+  {
+   "at": "s9",
+   "type": "photo",
+   "params": [
+    "p03",
+    0.5,
+    0.35,
+    1.8,
+    2.1
+   ]
+  },
+  {
+   "at": "s10",
+   "type": "photo",
+   "params": [
+    "p04",
+    0.42,
+    0.74,
+    1.6,
+    1.8
+   ]
+  },
+  {
+   "at": "s11",
+   "type": "photo",
+   "params": [
+    "p05",
+    0.5,
+    0.4,
+    1.5,
+    1.8
+   ]
+  },
+  {
+   "at": "s12",
+   "type": "phone",
+   "params": {
+    "k": 0
+   }
+  },
+  {
+   "at": "s13",
+   "type": "photo",
+   "params": [
+    "p06",
+    0.66,
+    0.38,
+    1.5,
+    1.8
+   ]
+  },
+  {
+   "at": "s14",
+   "type": "photo",
+   "params": [
+    "p07",
+    0.55,
+    0.5,
+    1.5,
+    1.8
+   ]
+  },
+  {
+   "at": "s15",
+   "type": "photo",
+   "params": [
+    "p08",
+    0.5,
+    0.3,
+    1.2,
+    1.5
+   ]
+  },
+  {
+   "at": "s16",
+   "type": "wave",
+   "params": {
+    "cols": [
+     "#220a24",
+     "#ffb3a8"
+    ],
+    "sphere": 0
+   }
+  },
+  {
+   "at": "s17",
+   "type": "photo",
+   "params": [
+    "p09",
+    0.5,
+    0.35,
+    1.6,
+    1.8
+   ]
+  }
+ ],
+ "phone": {
+  "art": "p01",
+  "date": "Cumartesi, 27 Mayıs",
+  "time": "1:21",
+  "title": "Instant Crush",
+  "sub": "Daft Punk — Random Access Memories"
+ },
+ "cover": {
+  "crop": [
+   "p06",
+   0.5,
+   0.36,
+   1.25,
+   1.3
+  ],
+  "kicker": "DAFT PUNK · INSTANT CRUSH",
+  "lines": [
+   {
+    "text": "bir robot"
+   },
+   {
+    "text": "sana aşk"
+   },
+   {
+    "text": "şarkısı söyledi.",
+    "color": "#ffeb3b"
+   }
+  ]
+ },
+ "end_hold": 3.0,
+ "hero": {
+  "first": 0,
+  "last": 9
+ },
+ "glitch": {
+  "from": "s13.w0",
+  "to": "s15.w0",
+  "seq": [
+   [
+    "p01",
+    0.5,
+    0.35,
+    1.8,
+    2.1
+   ],
+   [
+    "p02",
+    0.42,
+    0.74,
+    1.6,
+    1.8
+   ],
+   [
+    "p03",
+    0.5,
+    0.4,
+    1.5,
+    1.8
+   ],
+   [
+    "p04",
+    0.66,
+    0.38,
+    1.5,
+    1.8
+   ],
+   [
+    "p05",
+    0.55,
+    0.5,
+    1.5,
+    1.8
+   ],
+   [
+    "p06",
+    0.5,
+    0.3,
+    1.2,
+    1.5
+   ],
+   [
+    "p07",
+    0.5,
+    0.35,
+    1.6,
+    1.8
+   ],
+   [
+    "p08",
+    0.5,
+    0.5,
+    1.05,
+    1.3
+   ]
+  ]
+ },
+ "lyric_source": {
+  "lang": "en",
+  "search": [
+   27.0,
+   45.0
+  ],
+  "lines": [
+   {
+    "en": "I didn't wanna be the one to forget",
+    "tr": "Unutan taraf olmak istemedim"
+   },
+   {
+    "en": "I thought of everything I'd never regret",
+    "tr": "Asla pişman olmayacağım her şeyi düşündüm",
+    "big": 1
+   }
+  ]
+ },
+ "lyric": {
+  "after": "s10",
+  "pad": 0.3,
+  "song_start": 29.6,
+  "dur": 7.9,
+  "lines": [
+   {
+    "d0": 0,
+    "d1": 3.7,
+    "en": "I didn't wanna be the one to forget",
+    "tr": "Unutan taraf olmak istemedim"
+   },
+   {
+    "d0": 3.7,
+    "d1": 7.9,
+    "en": "I thought of everything I'd never regret",
+    "tr": "Asla pişman olmayacağım her şeyi düşündüm",
+    "big": 1
+   }
+  ],
+  "crops": [
+   [
+    "p12",
+    0.42,
+    0.74,
+    1.6,
+    1.8
+   ],
+   [
+    "p13",
+    0.5,
+    0.4,
+    1.5,
+    1.8
+   ],
+   [
+    "p14",
+    0.66,
+    0.38,
+    1.5,
+    1.8
+   ],
+   [
+    "p01",
+    0.55,
+    0.5,
+    1.5,
+    1.8
+   ],
+   [
+    "p02",
+    0.5,
+    0.3,
+    1.2,
+    1.5
+   ],
+   [
+    "p03",
+    0.5,
+    0.35,
+    1.6,
+    1.8
+   ]
+  ]
+ },
+ "caption_size": 44,
+ "transition_dur": 0,
+ "mix": {
+  "style": "flat"
+ }
+}
