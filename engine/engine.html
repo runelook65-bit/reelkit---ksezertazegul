@@ -216,7 +216,7 @@ function setWords(w){
     const hero=(i<HFIRST)||(i>=w.length-HLAST);
     x[3]=hero;
     cur.push(x);
-    const end=/[.,]$/.test(x[0]);
+    const end=/[.,?!…]$/.test(x[0]);  // soru/ünlem de cümle sonu: sonraki cümle ayrı parça
     const max=hero?5:3;
     if(end||cur.length>=max)flush();
   });
