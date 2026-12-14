@@ -68,3 +68,7 @@ Mimari: `engine/` (HTML canvas + Playwright → ffmpeg), `tools/` (python), `ree
 ## Kesintisiz geçiş
 
 Fotoğraf sahneleri arasında varsayılan olarak 0.45 sn çapraz çözülme (cross-dissolve) uygulanır; beyaz flaş ve punch yoktur. `project.json` içinde `"transition_dur": 0.6` ile süre değiştirilir, `0` ise eski sert kesim + flaş.
+
+## Hibrit imza efektleri (long-hold + bizim tarz)
+
+`project.json`: `"beat_pulse": 0.03` (beat'e kilitli zoom nabzı), `"cut_glitch": true` (geçişte 0.24 sn şerit kayması + RGB ayrışma; çapraz çözülmenin üstüne biner). İkisi de varsayılan kapalı.

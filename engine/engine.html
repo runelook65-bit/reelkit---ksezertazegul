@@ -178,16 +178,23 @@ function cueLayer(t){
   if(c[2]!=='phone')phoneHide();
   if(c[2]==='photo'){
     const TR=(PRJ.transition_dur===undefined||PRJ.transition_dur===null)?0.45:PRJ.transition_dur;  // kesintisiz geçiş: çapraz çözülme (0 = sert kesim)
+    const PU=PRJ.beat_pulse?PRJ.beat_pulse*Math.exp(-lastBeatDt(t)*7):0;  // imza: beat'e kilitli nabız
     const prev=ci>0?CUES[ci-1]:null,canX=TR>0&&dt<TR&&(!prev||prev[2]==='photo');
     if(canX){
       const k=sm(dt/TR);
-      if(prev)drawCrop(prev[3],1,1,0);          // önceki fotoğraf son halinde kalır
-      drawCrop(c[3],Math.min(p,0.02),k,0);      // yenisi üstüne belirir (yumuşak, flaşsız)
+      if(prev)drawCrop(prev[3],1,1,PU);         // önceki fotoğraf son halinde kalır
+      drawCrop(c[3],Math.min(p,0.02),k,PU);     // yenisi üstüne belirir (yumuşak, flaşsız)
     }else{
-      drawCrop(c[3],p,1,TR>0?0:0.06*Math.exp(-dt*9));
+      drawCrop(c[3],p,1,TR>0?PU:0.06*Math.exp(-dt*9));
       if(TR<=0&&dt<0.12){ctx.fillStyle=`rgba(255,255,255,${0.22*(1-dt/0.12)})`;ctx.fillRect(0,0,W,H)}
     }
     grade();
+    if(PRJ.cut_glitch&&dt<0.24){  // imza: geçiş anında kısa RGB ayrışma + şerit kayması
+      const g=1-dt/0.24,sd=Math.floor(t*30);
+      for(let i=0;i<6;i++){const y=Math.floor(rnd(sd*3+i)*H),h=14+Math.floor(rnd(sd*7+i)*90),dx=(rnd(sd*11+i)-0.5)*160*g;ctx.drawImage(cv,0,y,W,h,dx,y,W,h)}
+      ctx.globalCompositeOperation='screen';ctx.globalAlpha=0.32*g;
+      ctx.drawImage(cv,-14*g,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    }
     if(c[4]){dim(0.18);drawOverlay(c[4],t,dt)}
   }else if(c[2]==='num'){
     const par=c[3],k=sm(dt/0.2);
