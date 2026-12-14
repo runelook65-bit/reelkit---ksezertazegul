@@ -15,6 +15,12 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
   const urls = tl.photos.map(p => { const base = path.basename(p.file).replace(/\.[^.]+$/, ''); const f = path.join(hd, base + '.jpg'); return 'file://' + (fs.existsSync(f) ? f : path.join(pdir, 'assets', p.file)); });
   await page.evaluate(l => setPhotos(l), urls);
   await page.evaluate(t => setTimeline(t), tl);
+  { // marka logosu: proje (project.brand_logo) > kit/brand/<marka>.png; yoksa yazı olarak çizilir
+    const b = (tl.project.brand || '').toLowerCase();
+    const cand = [tl.project.brand_logo && path.join(pdir, tl.project.brand_logo), path.join(__dirname, '..', 'brand', b + '.png')].filter(Boolean);
+    const lp = cand.find(f => fs.existsSync(f));
+    if (lp && tl.project.brand_logo !== false) console.log('logo:', lp, await page.evaluate(u => setBrandLogo(u), 'file://' + lp));
+  }
   await page.evaluate(async () => { await Promise.all([document.fonts.load('800 60px Syne'), document.fonts.load('700 30px Syne'), document.fonts.load('italic 400 100px "Instrument Serif"')]); await document.fonts.ready; });
   if (mode === 'cover') {
     await page.evaluate(() => renderCover());

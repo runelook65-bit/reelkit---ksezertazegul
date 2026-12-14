@@ -49,6 +49,10 @@ altyazı küçük (44 px) ve kare yüksekliğinin %64'ünde, marka altında; **l
 (üstte Türkçe, altta orijinal, tırnak içinde), konuşma susar, müzik tam seviye; **müzik baştan** duyulur, konuşma altında sidechain ile kısılır, sonda kabarır.
 Elle: `auto_cues` (`start`, `hold_sec`, `skip`, `crops`), `mix.style: flat`, `lyric_style: bars`, `hero: {first:0,last:0}`.
 
+## Marka logosu
+`brand/<marka>.png` (şeffaf PNG, ör. `brand/cicero.png`) varsa altyazının altında yazı yerine logo çizilir (genişlik 170 px; `brand_logo_w`) ve bitiş kartında büyük görünür.
+Proje başına `brand_logo: "assets/logo.png"` ile değiştirilir, `brand_logo: false` ile kapatılır. Siyah zeminli logoyu şeffafa çevirme: parlaklık → alfa, bbox'a kırp.
+
 ## Kural: overlay kelime varken alt yazı yok
 Bir cue'da büyük `overlay` kelime (ör. `{"word":"izin.","size":430}`) ekrandayken küçük alt yazı otomatik gizlenir (aynı kelime iki kez görünmesin diye). Glitch penceresinde overlay çizilmediği için alt yazı geri gelir. Tüm projelerde geçerli.
 
