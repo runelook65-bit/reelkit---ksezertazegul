@@ -72,9 +72,10 @@ def run(pdir):
         'beats':beats,'hb':an.get('hb') or (sorted([b-a for a,b in zip(beats,beats[1:])])[len(beats)//2]/2),'soff':soff,'cues':cues,'glitch':glitch,'glitch_seq':gseq,'dissolves':diss,'lyric':lyric,
         'hero0':hero0,'hero1':hero1,'hfade':hfade,'ec':ec,'eoc':eoc,'hero_n':[hero['first'],hero['last']],
         'cue_start':cues[0][0],'hook_underlay':crop(p['hook_underlay']) if p.get('hook_underlay') else None,
+        'imsg':(dict(p['imsg'],art=idx(p['imsg']['art'])) if p.get('imsg') else None),
         'phone_art':idx(p['phone']['art']) if p.get('phone') else 0,
         'phone_start':phone_cue[0] if phone_cue else None,'vo_end_vt':al['vo_end'],
-        'total':round(real(ec)+p.get('end_hold',3.0),2),'L':L,'D':D,'song_off':song_off,'s0_end':S['s0']['t1']}
+        'total':round(real(ec)+p.get('end_hold',(p['imsg']['dur']+3.0) if p.get('imsg') else 3.0),2),'L':L,'D':D,'song_off':song_off,'s0_end':S['s0']['t1']}
     jdump(tl,os.path.join(work,'timeline.json'));jdump(al['words'],os.path.join(work,'words.json'))
     print('plan: %d cues, glitch %s, total %.2fs, phone at %.2fs'%(len(cues),glitch,tl['total'],tl['phone_start'] or -1))
 if __name__=='__main__':run(sys.argv[1])

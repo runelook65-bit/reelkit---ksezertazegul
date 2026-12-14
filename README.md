@@ -78,3 +78,14 @@ Fotoğraf sahneleri arasında varsayılan olarak 0.45 sn çapraz çözülme (cro
 `projects/daft-punk-instant-crush/` — kayıtlı en güncel kurgu: sert kesimler + glitch + telefon sahnesi, yeni altyazı sistemi, siyah açılış kancası, flat müzik girişi.
 `projects/daft-punk-instant-crush-lh/` — long-hold hibrit sürüm (çapraz geçiş, `beat_pulse`, `cut_glitch`, siyah açılış).
 Medya dosyaları (`assets/`, `work/`) repoda tutulmaz; yeniden üretmek için kendi şarkı/foto/ses dosyalarını `assets/` altına koy.
+
+## iMessage sahnesi (CTA öncesi)
+
+`project.json` içine `imsg` eklenirse bitiş kartından önce bir iMessage sohbeti oynar, ardından logo + CTA gelir; video süresi otomatik `dur + 3` sn uzar (`end_hold` verilmemişse).
+```json
+"imsg": {"art":"p01","contact":"Aklındaki kişi","initial":"A","time":"1:21","dur":8.0,"read_at":3.4,
+  "messages":[{"from":"me","t":0.7,"link":{"title":"Instant Crush","sub":"Daft Punk"}},
+              {"from":"me","t":1.7,"text":"Bunu duymadan geçme."},
+              {"from":"them","t":4.5,"typing":1.3,"text":"…"}]}
+```
+`t` sahnenin başından saniye, `typing` yazıyor göstergesinin süresi, `from`: `me` (mavi) / `them` (gri).

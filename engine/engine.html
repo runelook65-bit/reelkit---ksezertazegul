@@ -408,6 +408,71 @@ function badge(t,yo){
 // ---------- scene overlays ----------
 const PURPLE=['#1a0b30','#cdb4ff'];
 const WARM=['#220a24','#ffb3a8'];
+
+// ---------- iMessage sahnesi (CTA öncesi, uçta): "bunu birine gönder" fikrini sohbet olarak gösterir ----------
+function imsgScene(u,a){
+  const M=TL.imsg,msgs=M.messages,PX=250,PY=290,PW=580,PH=1150,SX=PX+14,SW=PW-28,F='Inter,"Helvetica Neue",Arial,sans-serif';
+  ctx.save();ctx.globalAlpha=a;
+  const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
+  // telefon gövdesi
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=70;ctx.shadowOffsetY=30;rr(PX,PY,PW,PH,76);ctx.fillStyle='#23232d';ctx.fill();ctx.shadowColor='transparent';
+  rr(SX,PY+14,SW,PH-28,64);ctx.fillStyle='#000';ctx.fill();
+  ctx.save();rr(SX,PY+14,SW,PH-28,64);ctx.clip();
+  ctx.fillStyle='#0c0c10';ctx.fillRect(SX,PY+14,SW,170);
+  ctx.fillStyle='#fff';ctx.font='600 24px '+F;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(M.time||'1:21',SX+44,PY+56);
+  ctx.fillStyle='#000';rr(PX+PW/2-65,PY+28,130,36,18);ctx.fill();
+  // kişi
+  const cx=PX+PW/2,cy=PY+118;
+  const ag=ctx.createLinearGradient(0,cy-30,0,cy+30);ag.addColorStop(0,'#9aa0ad');ag.addColorStop(1,'#646a77');
+  ctx.beginPath();ctx.arc(cx,cy,32,0,7);ctx.fillStyle=ag;ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='700 30px '+F;ctx.textAlign='center';ctx.fillText((M.initial||(M.contact||'?')[0]).toUpperCase(),cx,cy+1);
+  ctx.font='500 22px '+F;ctx.fillStyle='#e8e8ee';ctx.fillText((M.contact||'Aklındaki kişi')+'  ›',cx,cy+54);
+  ctx.fillStyle='#1c1c22';ctx.fillRect(SX,PY+184,SW,2);
+  // mesajlar
+  let y=PY+222;const pad=22,maxW=SW*0.72,fs=29,lh=38;ctx.font='500 '+fs+'px '+F;
+  const wrap=tx=>{const ws=tx.split(' ');const ls=[];let cur='';for(const w of ws){const tt=cur?cur+' '+w:w;if(ctx.measureText(tt).width>maxW-pad*2&&cur){ls.push(cur);cur=w}else cur=tt}ls.push(cur);return ls};
+  const pop=(k)=>sm(clamp(k/0.28));
+  let lastMe=null;
+  msgs.forEach((m,i)=>{
+    const k=u-m.t;
+    // yazıyor... göstergesi
+    if(m.typing&&u>=m.t-m.typing&&u<m.t){
+      const kk=sm(clamp((u-(m.t-m.typing))/0.2));
+      ctx.globalAlpha=a*kk;rr(SX+20,y,110,64,32);ctx.fillStyle='#26262b';ctx.fill();
+      for(let d=0;d<3;d++){const ph=Math.sin(u*7-d*0.9)*0.5+0.5;ctx.beginPath();ctx.arc(SX+52+d*26,y+32-ph*5,7,0,7);ctx.fillStyle=`rgba(190,190,200,${0.45+0.5*ph})`;ctx.fill()}
+      ctx.globalAlpha=a;
+    }
+    if(k<0){return}
+    const me=m.from==='me',pp=pop(k),isLink=!!m.link;
+    let bw,bh,lines=null;
+    if(isLink){bw=SW*0.66;bh=290+(m.link.sub?0:0)}else{lines=wrap(m.text);bw=Math.min(maxW,Math.max(...lines.map(l=>ctx.measureText(l).width))+pad*2);bh=lines.length*lh+pad*1.1}
+    const bx=me?SX+SW-bw-22:SX+22,by=y+(1-pp)*26;
+    ctx.save();ctx.globalAlpha=a*pp;
+    ctx.translate(me?bx+bw:bx,by+bh);ctx.scale(lerp(0.9,1,pp),lerp(0.9,1,pp));ctx.translate(me?-bw:0,-bh);
+    rr(0,0,bw,bh,isLink?30:34);ctx.fillStyle=me?'#0a84ff':'#26262b';ctx.fill();
+    if(isLink){
+      ctx.save();rr(0,0,bw,bh,30);ctx.clip();
+      const im=PHOTOS[M.art];if(im){const ih=bh-82,sc=Math.max(bw/im.width,ih/im.height);ctx.drawImage(im,(bw-im.width*sc)/2,(ih-im.height*sc)*0.35,im.width*sc,im.height*sc)}
+      ctx.fillStyle='rgba(60,60,70,.92)';ctx.fillRect(0,bh-82,bw,82);ctx.restore();
+      ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='700 25px '+F;ctx.fillText(m.link.title,20,bh-56);
+      ctx.font='500 21px '+F;ctx.fillStyle='#b8b8c4';ctx.fillText(m.link.sub||'',20,bh-26);
+    }else{
+      ctx.fillStyle='#fff';ctx.font='500 '+fs+'px '+F;ctx.textAlign='left';ctx.textBaseline='middle';
+      lines.forEach((l,j)=>ctx.fillText(l,pad,pad*0.55+lh*(j+0.5)));
+    }
+    ctx.restore();
+    if(me)lastMe={y:y+bh,k};
+    y+=bh+(m.gap??14);
+  });
+  if(lastMe&&M.read_at&&u>=M.read_at){ctx.globalAlpha=a*sm(clamp((u-M.read_at)/0.3));ctx.fillStyle='#8e8e98';ctx.font='500 19px '+F;ctx.textAlign='right';ctx.fillText(M.read_text||'Okundu',SX+SW-30,lastMe.y+22)}
+  ctx.globalAlpha=a;
+  // yazı çubuğu
+  ctx.fillStyle='#0c0c10';ctx.fillRect(SX,PY+PH-170,SW,160);
+  rr(SX+70,PY+PH-132,SW-140,62,31);ctx.strokeStyle='#3a3a42';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#6f6f7a';ctx.font='500 24px '+F;ctx.textAlign='left';ctx.fillText('iMessage',SX+100,PY+PH-101);
+  ctx.beginPath();ctx.arc(SX+36,PY+PH-101,22,0,7);ctx.fillStyle='#26262b';ctx.fill();ctx.fillStyle='#bbb';ctx.font='500 34px '+F;ctx.textAlign='center';ctx.fillText('+',SX+36,PY+PH-103);
+  ctx.restore();ctx.restore();
+}
 function render(tReal){
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
@@ -451,15 +516,18 @@ function render(tReal){
   caption(t);
   badge(t);
 
-  // end card 52.2 -> 55
+  // end card (+ isteğe bağlı iMessage sahnesi: CTA'dan önce)
   if(t>=EC){
-    const a=sm((t-EC)/0.5);
+    const u=t-EC,a=sm(u/0.5),IM=TL.imsg,idur=IM?IM.dur:0;
     ctx.fillStyle=`rgba(0,0,0,${a})`;ctx.fillRect(0,0,W,H);
-    ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';
+    if(IM&&u<idur+0.5){const fa=sm(u/0.6)*(1-sm((u-(idur-0.5))/0.5));if(fa>0.002)imsgScene(u-0.3,fa)}
+    const la=IM?sm((u-idur)/0.6):a;
+    if(la>0.002){
+    ctx.save();ctx.globalAlpha=la;ctx.textAlign='center';ctx.textBaseline='middle';
     if(LOGO){const lw=520,lh=lw*LOGO.height/LOGO.width;ctx.shadowColor="rgba(255,255,255,.25)";ctx.shadowBlur=30;ctx.drawImage(LOGO,540-lw/2,820-lh/2,lw,lh);ctx.shadowBlur=0}else{ctx.font='italic 400 190px "Instrument Serif",Georgia,serif';ctx.fillStyle='#fff';ctx.shadowColor='rgba(180,140,255,.45)';ctx.shadowBlur=40;ctx.fillText(PRJ.brand||'',540,900);}
     ctx.shadowBlur=0;ctx.fillStyle='#cdb4ff';ctx.fillRect(480,1010,120,3);
     ctx.font='italic 400 52px "Instrument Serif",Georgia,serif';ctx.fillStyle='#d8ccf5';ctx.fillText(PRJ.cta||'',540,1100);
-    ctx.restore();
+    ctx.restore();}
   }
   // global fade in at start
   if(t<0.35){ctx.fillStyle=`rgba(0,0,0,${1-t/0.35})`;ctx.fillRect(0,0,W,H)}
