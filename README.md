@@ -37,6 +37,11 @@ Ek: `formats` → 4:5 ve 1:1 sürümler. `sheet "[3,8,30]"` → o saniyelerden k
 Başlıklar `# anahtar: değer`; her satır bir cümle; `---` yeni ses kaydı; etiketler: `{phone}` `{num=7:47|ETİKET}` `{wave}` `{glitch=start}` `{glitch=end}`; `[lyric search=a-b lang=en] … [/lyric]` ile şarkıdan söz anı eklenir (`İngilizce = Türkçe`, sonuna `!` = büyük).
 Elle ince ayar için `project.json`: cue'lar `sN`, `sN.end`, `sN.wK` + `dt` ile bağlanır.
 
+## Güvenli alan ve altyazı ayarları (project.json, hepsi opsiyonel)
+`caption_y` (vars. 1200), `caption_y_phone` (vars. 1440), `brand_y` (vars. 250). Ölçüler: 1080×1920, **30 fps**. `check` altyazı/logo konumunu
+Meta reklam güvenli alanına (üst 269, alt 672→y 1248, yan 65 px) ve gevşek organik şablona (üst 220, alt 420→y 1500) göre denetler.
+Kaynaklar resmî değil, üçüncü taraf; gerçek telefonda doğrulayın.
+
 ## Bilinen sınırlar
 - Şarkı sözü zamanı **yaklaşık** (başlangıç ~±1 sn): Demucs ağırlıkları indirilebilirse vokal ayrılarak daha iyi olur, yoksa ham miks kullanılır. Kesin zaman için `project.json`'da elle düzeltin.
 - `check` sayısal; ses kulakla dinlenmeli. Kelime zamanları Whisper'dan, yaklaşık.

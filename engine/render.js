@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), { spawn } = require('child_pro
 (async () => {
   const pdir = path.resolve(process.argv[2]), mode = process.argv[3] || 'full';
   const work = path.join(pdir, 'work'), tl = JSON.parse(fs.readFileSync(path.join(work, 'timeline.json')));
-  const PREV = !!process.env.PREVIEW; const FPS = PREV ? 12 : 25, TOTAL = tl.total;
+  const PREV = !!process.env.PREVIEW; const FPS = PREV ? 12 : 30, TOTAL = tl.total;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: PREV ? 0.5 : 1 });
   page.on('console', m => console.log('console:', m.text()));

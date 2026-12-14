@@ -62,6 +62,14 @@ def run(pdir):
         gaps=[b['t0']-a['t1'] for a,b in zip(al['sentences'],al['sentences'][1:])]
         lg=[round(g,2) for g in gaps if g>1.2]
         if lg:I.append('uzun boşluklar (lirik anı olabilir): %s'%lg)
+    # 5b) güvenli alan (1080x1920). Meta reklam: üst 269, alt 672(→y 1248), yan 65; gevşek organik: üst 220, alt 420(→y 1500)
+    cy=p.get('caption_y',1200);cyp=p.get('caption_y_phone',1440);by=p.get('brand_y',250)
+    for name,y in(('altyazı',cy),('altyazı (telefon sahnesi)',cyp)):
+        bot=y+46  # son satırın tabanı ≈ baseline+46 (66 px yazı)
+        if bot>1500:W.append('%s alt kenarı y=%d: Instagram alt arayüzüne (y>1500) giriyor'%(name,bot))
+        elif bot>1248:I.append('%s alt kenarı y=%d: reklam güvenli alanının (1248) altında, organik şablon (1500) içinde'%(name,bot))
+        else:I.append('%s alt kenarı y=%d: güvenli'%(name,bot))
+    if by-30<220:W.append('logo üst kenarı y=%d: üst güvenli alana (220) giriyor'%(by-30))
     # 6) süre
     if not (20<=tl['total']<=90):W.append('toplam süre %.1f sn (Reels için 20–90 sn önerilir)'%tl['total'])
     I.append('toplam: %.2f sn, %d cue'%(tl['total'],len(tl['cues'])))
