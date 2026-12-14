@@ -172,13 +172,21 @@ function drawOverlay(o,t,dt){
 function cueLayer(t){
   if(!PHOTOS.length||t<TL.cue_start||t>=EOC){phoneHide();return}
   if(t>=GL0&&t<GL1){phoneHide();photoLayer(t);grade();return}
-  let c=null;for(const x of CUES)if(t>=x[0]&&t<x[1]){c=x;break}
+  let c=null,ci=-1;CUES.forEach((x,i)=>{if(c===null&&t>=x[0]&&t<x[1]){c=x;ci=i}})
   if(!c){phoneHide();return}
   const dt=t-c[0],p=(t-c[0])/(c[1]-c[0]);
   if(c[2]!=='phone')phoneHide();
   if(c[2]==='photo'){
-    drawCrop(c[3],p,1,0.06*Math.exp(-dt*9));
-    if(dt<0.12){ctx.fillStyle=`rgba(255,255,255,${0.22*(1-dt/0.12)})`;ctx.fillRect(0,0,W,H)}
+    const TR=(PRJ.transition_dur===undefined||PRJ.transition_dur===null)?0.45:PRJ.transition_dur;  // kesintisiz geçiş: çapraz çözülme (0 = sert kesim)
+    const prev=ci>0?CUES[ci-1]:null,canX=TR>0&&dt<TR&&(!prev||prev[2]==='photo');
+    if(canX){
+      const k=sm(dt/TR);
+      if(prev)drawCrop(prev[3],1,1,0);          // önceki fotoğraf son halinde kalır
+      drawCrop(c[3],Math.min(p,0.02),k,0);      // yenisi üstüne belirir (yumuşak, flaşsız)
+    }else{
+      drawCrop(c[3],p,1,TR>0?0:0.06*Math.exp(-dt*9));
+      if(TR<=0&&dt<0.12){ctx.fillStyle=`rgba(255,255,255,${0.22*(1-dt/0.12)})`;ctx.fillRect(0,0,W,H)}
+    }
     grade();
     if(c[4]){dim(0.18);drawOverlay(c[4],t,dt)}
   }else if(c[2]==='num'){

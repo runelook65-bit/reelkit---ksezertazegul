@@ -63,3 +63,8 @@ Bir cue'da büyük `overlay` kelime (ör. `{"word":"izin.","size":430}`) ekranda
 - Telif: şarkı ve görseller yayıncının sorumluluğundadır; ağırlık/şarkı/fotoğraf repoya dahil değildir.
 
 Mimari: `engine/` (HTML canvas + Playwright → ffmpeg), `tools/` (python), `reel.py` (CLI).
+
+
+## Kesintisiz geçiş
+
+Fotoğraf sahneleri arasında varsayılan olarak 0.45 sn çapraz çözülme (cross-dissolve) uygulanır; beyaz flaş ve punch yoktur. `project.json` içinde `"transition_dur": 0.6` ile süre değiştirilir, `0` ise eski sert kesim + flaş.
