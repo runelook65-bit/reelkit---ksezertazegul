@@ -60,7 +60,7 @@ def run(pdir,script=None):
        'voice':{'parts':[dict({'file':'assets/vo_%s.mp3'%'abcdefgh'[i],'sentences':ids},**({'gap':0.33} if i else {})) for i,ids in enumerate(parts) if ids]},
        'script':sc,'cues':cues,'hook_underlay':nxt(),
        'phone':{'art':phone_art,'date':H.get('phone_date','Cumartesi, 27 Mayıs'),'time':H.get('phone_time','1:21'),'title':H.get('phone_title',H.get('title','')),'sub':H.get('phone_sub','')},
-       'cover':{'crop':nxt(),'kicker':H.get('cover_kicker',H.get('title','').upper()),'lines':[{'text':w} for w in sc[0]['text'].rstrip('.').split()[:-1] and [' '.join(sc[0]['text'].rstrip('.').split()[:-1]),sc[0]['text'].rstrip('.').split()[-1]+'.']]},
+       'cover':{'crop':nxt(),'kicker':H.get('cover_kicker',H.get('title','').upper()),'lines':[{'text':w} for w in sc[0]['text'].rstrip('.').split()[:-1] and [' '.join(sc[0]['text'].rstrip('.').split()[:-1]),sc[0]['text'].rstrip('.').split()[-1]+('' if sc[0]['text'].rstrip('.')[-1] in '?!' else '.')]]},
        'end_hold':3.0,'hero':{'first':9,'last':9}}
     if len(P['cover']['lines'])>1:P['cover']['lines'][-1]['color']='#ffeb3b'
     if glitch:P['glitch']=glitch
