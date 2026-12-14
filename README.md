@@ -38,7 +38,7 @@ Başlıklar `# anahtar: değer`; her satır bir cümle; `---` yeni ses kaydı; e
 Elle ince ayar için `project.json`: cue'lar `sN`, `sN.end`, `sN.wK` + `dt` ile bağlanır.
 
 ## Güvenli alan ve altyazı ayarları (project.json, hepsi opsiyonel)
-`caption_size` (vars. 50), `caption_upper` (vars. true, BÜYÜK HARF), `caption_y` (vars. 1135), `caption_y_phone` (vars. 1390). Marka (`brand`) logoyu üst köşede değil, altyazının hemen altında soluk el yazısıyla gösterilir; uzun satırlar kenara taşmaması için otomatik küçülür. Ölçüler: 1080×1920, **30 fps**. `check` altyazı/logo konumunu
+`caption_size` (vars. 50), `caption_upper` (vars. true, BÜYÜK HARF), `caption_y` (vars. 1233; kare yüksekliğinin %64'ü), `caption_y_phone` (vars. 1360), `brand_gap` (vars. 106, marka-altyazı aralığı). Marka (`brand`) logoyu üst köşede değil, altyazının hemen altında soluk el yazısıyla gösterilir; uzun satırlar kenara taşmaması için otomatik küçülür. Ölçüler: 1080×1920, **30 fps**. `check` altyazı/logo konumunu
 Meta reklam güvenli alanına (üst 269, alt 672→y 1248, yan 65 px) ve gevşek organik şablona (üst 220, alt 420→y 1500) göre denetler.
 Telefon mockup'ı üst kenarı güvenli alanın altında (`#phone{top:285px}`, engine/engine.html). Kaynaklar resmî değil, üçüncü taraf; gerçek telefonda doğrulayın.
 

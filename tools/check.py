@@ -63,9 +63,9 @@ def run(pdir):
         lg=[round(g,2) for g in gaps if g>1.2]
         if lg:I.append('uzun boşluklar (lirik anı olabilir): %s'%lg)
     # 5b) güvenli alan (1080x1920). Meta reklam: üst 269, alt 672(→y 1248), yan 65; gevşek organik: üst 220, alt 420(→y 1500)
-    cy=p.get('caption_y',1135);cyp=p.get('caption_y_phone',1390);by=999
+    cy=p.get('caption_y',1233);cyp=p.get('caption_y_phone',1360);by=999
     for name,y in(('altyazı',cy),('altyazı (telefon sahnesi)',cyp)):
-        bot=y+int(p.get('caption_size',50)*1.55)+30  # altyazı tabanı + altındaki marka
+        bot=y+p.get('brand_gap',106)+31  # altyazı tabanı + altındaki marka
         if bot>1500:W.append('%s alt kenarı y=%d: Instagram alt arayüzüne (y>1500) giriyor'%(name,bot))
         elif bot>1248:I.append('%s alt kenarı y=%d: reklam güvenli alanının (1248) altında, organik şablon (1500) içinde'%(name,bot))
         else:I.append('%s alt kenarı y=%d: güvenli'%(name,bot))

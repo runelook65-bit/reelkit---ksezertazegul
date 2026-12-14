@@ -332,7 +332,7 @@ function caption(t){
         // büyük overlay kelime ekrandayken alt yazı gizlenir (aynı kelimeyi iki kez göstermemek için)
         return;
       }else{
-        subText(str,W/2,CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05)?(PRJ.caption_y_phone||1390):(PRJ.caption_y||1135),capSize(),{alpha:k,scale:lerp(0.92,1,k)});
+        subText(str,W/2,CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05)?(PRJ.caption_y_phone||1360):(PRJ.caption_y||1233),capSize(),{alpha:k,scale:lerp(0.92,1,k)});
       }
       return;
     }
@@ -356,7 +356,7 @@ function badge(t,yo){
   if(t<1.6||t>EC-0.4||!PRJ.brand)return;
   const a=sm((t-1.6)/0.5)*0.55;
   const ph=CUES.some(c=>c[2]==='phone'&&t>=c[0]-0.05&&t<c[1]+0.05);
-  const y=(yo!==undefined?yo:(ph?(PRJ.caption_y_phone||1390):(PRJ.caption_y||1135)))+Math.round(capSize()*1.55);
+  const y=(yo!==undefined?yo:(ph?(PRJ.caption_y_phone||1360):(PRJ.caption_y||1233)))+(PRJ.brand_gap||106);
   ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.font='italic 400 62px "Instrument Serif",Georgia,serif';ctx.letterSpacing='2px';
   ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=12;ctx.fillStyle='#fff';ctx.fillText(PRJ.brand,W/2,y);
