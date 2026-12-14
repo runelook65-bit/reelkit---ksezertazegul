@@ -55,7 +55,7 @@ def run(pdir):
        "[vb]atrim=%.3f:300,asetpts=PTS-STARTPTS,adelay=%d|%d,apad=whole_dur=%.2f[v2];"
        "[v1][v2]amix=inputs=2:normalize=0:duration=longest,asplit=2[vo][key];[1]atrim=0:%.2f[s0];"
        "[s0][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400:makeup=1[s];"
-       "[2]apad=whole_dur=%.2f,atrim=0:%.2f[x];[vo][s][x]amix=inputs=3:normalize=0:duration=longest[o];[o]loudnorm=I=-14:TP=-1.5[o2]")%(L,T,L,int(Ld*1000),int(Ld*1000),T,T,T,T)
+       "[2]apad=whole_dur=%.2f,atrim=0:%.2f[x];[vo][s][x]amix=inputs=3:normalize=0:duration=longest[o];[o]loudnorm=I=-14:TP=-2.0[o2]")%(L,T,L,int(Ld*1000),int(Ld*1000),T,T,T,T)
     if not ly:g=g.replace("atrim=0:%.3f"%L,"atrim=0:300")
     subprocess.run(['ffmpeg','-y','-v','error','-i',os.path.join(work,'vo_vt.wav'),'-i',bed,'-i',sfx2,'-filter_complex',g,'-map','[o2]','-t','%.2f'%T,'-c:a','aac','-b:a','192k',os.path.join(work,'audio.m4a')],check=True)
     print('mix: audio.m4a %.1fs'%T)

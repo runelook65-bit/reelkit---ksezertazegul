@@ -208,6 +208,7 @@ function cueLayer(t){
     bg(t,{force:1,amp:50,speed:1.0,sphere:par.sphere,cx:lerp(300,780,p),cy:760,R:210,alpha:1,cols:par.cols});
     const pu=0.05*Math.exp(-dt*9);if(pu>0.004){ctx.fillStyle=`rgba(255,255,255,${pu*3})`;ctx.fillRect(0,0,W,H)}
     dim(0.12);vignette(0.5);
+    {const y0=(PRJ.caption_y||1233)-190,g=ctx.createLinearGradient(0,y0,0,y0+420);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.35,'rgba(0,0,0,.62)');g.addColorStop(0.75,'rgba(0,0,0,.62)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,y0,W,420)}  // altyazı okunurluğu için koyu bant
   }else if(c[2]==='phone'){
     ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
     bg(t,{force:1,amp:40,speed:0.8,sphere:0,cx:540,cy:760,R:200,alpha:0.22,cols:['#0a0412','#6a44c8']});
@@ -366,7 +367,7 @@ function caption(t){
         const lines=splitHero(str);
         const fade=1-sm((t-HFADE)/0.5);
         lines.forEach((ln,i)=>boxText(ln,W/2,860+i*170,170,{serif:true,alpha:k*fade,blur:(1-k)*10,scale:lerp(1.05,1,k)}));
-      }else if(!(t>=GL0&&t<GL1)&&CUES.some(c=>c[4]&&t>=c[0]&&t<c[1])){
+      }else if(!(t>=GL0&&t<GL1)&&CUES.some(c=>(c[4]||c[2]==='num')&&t>=c[0]&&t<c[1])){
         // büyük overlay kelime ekrandayken alt yazı gizlenir (aynı kelimeyi iki kez göstermemek için)
         return;
       }else{
