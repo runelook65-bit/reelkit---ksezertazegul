@@ -93,7 +93,30 @@ function grade(){
   vignette(0.35);
 }
 
+function barBox(str,y,alpha){
+  // referans: siyah kutu + kırmızı kalın yazı
+  ctx.save();ctx.globalAlpha=alpha;ctx.textAlign='center';ctx.textBaseline='middle';
+  let size=40;ctx.font=`800 ${size}px "Syne",Arial,sans-serif`;let w=ctx.measureText(str).width;
+  if(w>W*0.84){size=Math.floor(size*W*0.84/w);ctx.font=`800 ${size}px "Syne",Arial,sans-serif`;w=ctx.measureText(str).width}
+  ctx.fillStyle='#000';ctx.fillRect(W/2-w/2-22,y-size*0.85,w+44,size*1.7);
+  ctx.fillStyle='#e8102a';ctx.fillText(str,W/2,y+2);ctx.restore();
+}
+function lyricBars(t){
+  phoneHide();
+  const prev=[...CUES].reverse().find(x=>x[2]==='photo'&&x[0]<=LY0+0.01);
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  if(prev)drawCrop(prev[3],0.5,1,0);
+  grade();
+  for(const l of LYT){
+    if(t>=l.t0&&t<l.t1){
+      const k=sm((t-l.t0)/0.14);
+      barBox('\u201C'+l.tr+'\u201D',H*0.35,k);
+      barBox('\u201C'+l.en+'\u201D',PRJ.caption_y||1233,k);
+    }
+  }
+}
 function lyricScene(t){
+  if(PRJ.lyric_style==='bars')return lyricBars(t);
   phoneHide();
   const bt=BEATS_SONG.map(b=>b-SONG_OFF).filter(b=>b>=LY0-0.01&&b<=LY1+0.5);
   let ki=0;for(let i=0;i<bt.length;i++)if(bt[i]<=t)ki=i;
@@ -297,7 +320,7 @@ function boxText(str,x,y,size,o={}){
   } else ctx.fillText(str,0,0);
   ctx.restore();
 }
-const capSize=()=>PRJ.caption_size||50,CAPUP=()=>PRJ.caption_upper!==false;  // vars: 50 px, BÜYÜK HARF (tr)  // konum: project.json caption_y (vars. 1200) / caption_y_phone (vars. 1440)
+const capSize=()=>PRJ.caption_size||44,CAPUP=()=>PRJ.caption_upper!==false;  // vars: 50 px, BÜYÜK HARF (tr)  // konum: project.json caption_y (vars. 1200) / caption_y_phone (vars. 1440)
 function capLines(str,size){
   ctx.save();ctx.font=`800 ${size}px "Syne",Arial,sans-serif`;
   const words=str.split(' '),fits=s=>ctx.measureText(s).width<=950;

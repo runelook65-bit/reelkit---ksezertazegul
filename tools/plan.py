@@ -1,5 +1,6 @@
 """Plan: project.json + align.json + analysis.json -> work/timeline.json (everything the renderer and mixer need)."""
 import sys,os,re
+import numpy as np
 from common import *
 def run(pdir):
     p,pdir,work=load_project(pdir)
@@ -7,6 +8,8 @@ def run(pdir):
     S={s['id']:s for s in al['sentences']};words=al['words']
     names=[ph['name'] for ph in p['photos']];idx=lambda n:names.index(n)
     def A(spec,dt=0.0):
+        mt=re.fullmatch(r't(\d+(?:\.\d+)?)',spec)
+        if mt:return float(mt.group(1))+dt   # mutlak vt saniyesi
         m=re.fullmatch(r's(\d+)(?:\.(end|w(\d+)))?',spec)
         assert m,'bad anchor '+spec
         s=S['s'+m.group(1)]
@@ -28,12 +31,23 @@ def run(pdir):
         st=songOf(vt);b=min(beats,key=lambda x:abs(x-st));w=vtOf(b,vt)
         return w if abs(w-vt)<tol else vt
     # --- cues
-    starts=[snap(A(c['at'],c.get('dt',0.0))) for c in p['cues']]
+    cue_list=list(p['cues'])
+    ac=p.get('auto_cues')
+    if ac:   # referans yapı: uzun kareler, beat ızgarasında (hold_beats vuruşta bir kesim)
+        iv=float(np.median(np.diff(beats)));t0a=A(ac.get('start','s1'))
+        end_t=words[-1][2]+0.2;k=0;pool=[ph['name'] for ph in p['photos'] if ph['name'] not in ac.get('skip',[])]
+        hs=ac.get('hold_sec') or min(7.2,max(4.5,(end_t-t0a)/len(pool)));hold=max(1,round(hs/iv))   # referans: ~7 sn; tüm fotoğraflar sığsın diye en az 4,5 sn
+        crops=ac.get('crops',{})
+        while t0a+k*hold*iv<end_t-1.5:
+            nm=pool[k%len(pool)];cr=crops.get(nm,[0.5,0.4,1.0,1.05])
+            cue_list.append({'at':'t%.3f'%(t0a+k*hold*iv),'type':'photo','params':[nm]+list(cr)});k+=1
+        cue_list.sort(key=lambda c:A(c['at'],c.get('dt',0.0)))
+    starts=[snap(A(c['at'],c.get('dt',0.0))) for c in cue_list]
     hero=p.get('hero',{'first':9,'last':9})
-    hero0=words[hero['first']][1]-0.05;hero1=words[len(words)-hero['last']][1]-0.1
+    hero0=words[hero['first']][1]-0.05;hero1=(words[len(words)-hero['last']][1]-0.1) if hero['last'] else 1e9
     hfade=words[-1][2];ec=hfade+0.24;eoc=ec+0.4
     cues=[]
-    for i,c in enumerate(p['cues']):
+    for i,c in enumerate(cue_list):
         t0=starts[i];t1=starts[i+1] if i+1<len(starts) else eoc
         par=c['params']
         if c['type']=='photo':par=crop(par)
@@ -53,7 +67,7 @@ def run(pdir):
         lyric={'start':round(L,3),'dur':D,'song_start':ly['song_start'],'lines':lines,'crops':[crop(c) for c in ly['crops']]}
     proj=dict(p);proj['cover']=dict(p['cover'],crop=crop(p['cover']['crop'])) if p.get('cover') else {}
     phone_cue=next((c for c in cues if c[2]=='phone'),None)
-    tl={'project':{k:proj.get(k) for k in ['brand','cta','hl_words','phone','cover','caption_y','caption_y_phone','brand_y','caption_size','caption_upper','brand_gap']},
+    tl={'project':{k:proj.get(k) for k in ['brand','cta','hl_words','phone','cover','lyric_style','caption_y','caption_y_phone','brand_y','caption_size','caption_upper','brand_gap']},
         'photos':[{'name':x['name'],'file':x['file'],'bw':x.get('bw',False)} for x in p['photos']],
         'beats':beats,'hb':an.get('hb') or (sorted([b-a for a,b in zip(beats,beats[1:])])[len(beats)//2]/2),'soff':soff,'cues':cues,'glitch':glitch,'glitch_seq':gseq,'dissolves':diss,'lyric':lyric,
         'hero0':hero0,'hero1':hero1,'hfade':hfade,'ec':ec,'eoc':eoc,'hero_n':[hero['first'],hero['last']],

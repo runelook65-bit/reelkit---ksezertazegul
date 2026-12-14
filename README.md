@@ -42,6 +42,13 @@ Elle ince ayar için `project.json`: cue'lar `sN`, `sN.end`, `sN.wK` + `dt` ile 
 Meta reklam güvenli alanına (üst 269, alt 672→y 1248, yan 65 px) ve gevşek organik şablona (üst 220, alt 420→y 1500) göre denetler.
 Telefon mockup'ı üst kenarı güvenli alanın altında (`#phone{top:285px}`, engine/engine.html). Kaynaklar resmî değil, üçüncü taraf; gerçek telefonda doğrulayın.
 
+## Stil: `long-hold` (referans reels yapısı)
+`script.txt` başlığına `# style: long-hold` yazın. Referans reelsin yapısını uygular: ilk ~3-4 sn **siyah zemin + sadece altyazı** (hook), sonra
+beat ızgarasına oturan **uzun kareler** (varsayılan: tüm fotoğraflar sığacak şekilde 4,5–7,2 sn; `# hold_sec: 7` ile elle), kare başına tek fotoğraf (zoom yok),
+altyazı küçük (44 px) ve kare yüksekliğinin %64'ünde, marka altında; **lirik an**: önceki fotoğraf üstünde iki siyah kutu, kırmızı kalın yazı
+(üstte Türkçe, altta orijinal, tırnak içinde), konuşma susar, müzik tam seviye; **müzik baştan** duyulur, konuşma altında sidechain ile kısılır, sonda kabarır.
+Elle: `auto_cues` (`start`, `hold_sec`, `skip`, `crops`), `mix.style: flat`, `lyric_style: bars`, `hero: {first:0,last:0}`.
+
 ## Kural: overlay kelime varken alt yazı yok
 Bir cue'da büyük `overlay` kelime (ör. `{"word":"izin.","size":430}`) ekrandayken küçük alt yazı otomatik gizlenir (aynı kelime iki kez görünmesin diye). Glitch penceresinde overlay çizilmediği için alt yazı geri gelir. Tüm projelerde geçerli.
 

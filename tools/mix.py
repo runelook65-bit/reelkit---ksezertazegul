@@ -34,10 +34,13 @@ def run(pdir):
             k+=1
     # level envelope (dB) of the music bed, by section
     P=tl['phone_start'] or tl['cue_start'];s0=tl['s0_end'];vo_end=real(tl['hfade'])
-    kp=[(0,-70),(s0,-70),(s0+0.6,-16),(P-0.1,-16),(P,-10),(P+1.04,-12),(P+2.4,-20)]
-    if ly:kp+=[(L-0.55,-20),(L-0.1,-6),(L,-4),(L+D-0.15,-4),(L+D+0.6,-19)]
+    flat=(p.get('mix') or {}).get('style')=='flat'   # referans yapı: müzik baştan duyulur, konuşma altında sidechain ile kısılır
+    if flat:kp=[(0,-60),(0.25,-12),(1.6,-16)]
+    else:kp=[(0,-70),(s0,-70),(s0+0.6,-16),(P-0.1,-16),(P,-10),(P+1.04,-12),(P+2.4,-20)]
+    if ly:kp+=[(L-0.55,-20),(L-0.1,-6),(L,-4),(L+D-0.15,-4),(L+D+0.6,-16 if flat else -19)]
     if tl['glitch']:kp+=[(G0-0.2,-19),(G0,-14),(G1,-14),(G1+0.4,-19)]
-    kp+=[(G1+0.9 if tl['glitch'] else vo_end-8,-30),(vo_end+0.2,-30),(vo_end+1.5,-9),(T-2.0,-7),(T,-60)]
+    if flat:kp+=[(vo_end-0.3,-16),(vo_end+0.3,-12),(vo_end+1.5,-8),(T-2.0,-7),(T,-60)]
+    else:kp+=[(G1+0.9 if tl['glitch'] else vo_end-8,-30),(vo_end+0.2,-30),(vo_end+1.5,-9),(T-2.0,-7),(T,-60)]
     kp=sorted(kp);kk=[kp[0]]
     for a,b in kp[1:]:
         if a>kk[-1][0]+0.01:kk.append((a,b))
@@ -46,7 +49,7 @@ def run(pdir):
     wv=wave.open(bed,'wb');wv.setnchannels(2);wv.setsampwidth(2);wv.setframerate(SR);wv.writeframes(o.tobytes());wv.close()
     # hit sfx: placed so the hit lands on the phone reveal
     sfx=os.path.abspath(os.path.join(kit,'sfx_hit.wav'));delay=int(max(P-1.0,0)*1000)
-    sfx2=os.path.join(work,'sfx_placed.wav');subprocess.run(['ffmpeg','-y','-v','error','-i',sfx,'-af','adelay=%d|%d,atrim=0:%.2f'%(delay,delay,T),sfx2],check=True)
+    sfx2=os.path.join(work,'sfx_placed.wav');subprocess.run(['ffmpeg','-y','-v','error','-i',sfx,'-af','adelay=%d|%d,atrim=0:%.2f%s'%(delay,delay,T,'' if tl['phone_start'] else ',volume=0'),sfx2],check=True)
     Ld=L+D
     g=("[0]aresample=44100,asplit=2[va][vb];[va]atrim=0:%.3f,asetpts=PTS-STARTPTS,apad=whole_dur=%.2f[v1];"
        "[vb]atrim=%.3f:300,asetpts=PTS-STARTPTS,adelay=%d|%d,apad=whole_dur=%.2f[v2];"

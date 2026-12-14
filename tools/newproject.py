@@ -69,5 +69,9 @@ def run(pdir,script=None):
         a,b=[float(x) for x in L.get('search','0-60').split('-')]
         P['lyric_source']={'lang':L.get('lang','en'),'search':[a,b],'lines':L['lines']}
         P['lyric']={'after':L['after'],'pad':0.3,'song_start':a,'dur':10.0,'lines':[dict(d0=2.5*i,d1=2.5*(i+1),**l) for i,l in enumerate(L['lines'])],'crops':[nxt() for _ in range(6)]}
+    if H.get('style')=='long-hold':   # referans yapı: siyah açılış, 20 vuruşluk (~7 sn) uzun kareler, lirik çubukları, baştan müzik
+        P['cues']=[];P['auto_cues']={'start':'s1','hold_sec':float(H.get('hold_sec',0)) or None}
+        P['hero']={'first':0,'last':0};P['lyric_style']='bars';P['mix']={'style':'flat'};P['caption_size']=44
+        P.pop('hook_underlay',None);P.pop('glitch',None);P.pop('phone',None)
     jdump(P,pdir+'/project.json');print('project.json yazıldı: %d cümle, %d cue, %d fotoğraf, %d ses bölümü'%(len(sc),len(cues),len(photos),len(P['voice']['parts'])))
 if __name__=='__main__':run(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None)
