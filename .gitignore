@@ -1,6 +1,7 @@
 models/*.pth
 __pycache__/
-projects/*/assets/
+projects/*/assets/*
+!projects/*/assets/vo_*.mp3
 projects/*/work/
 *.mp4
 *.wav
