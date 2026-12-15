@@ -1,9 +1,9 @@
 models/*.pth
 __pycache__/
 projects/*/assets/*
-!projects/*/assets/vo_*.mp3
 projects/*/work/
 *.mp4
 *.wav
 *.mp3
 !engine/sfx_hit.wav
+!projects/*/assets/vo_*.mp3
